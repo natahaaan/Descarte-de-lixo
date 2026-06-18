@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Joguinho do Lixo</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>Joguinho do Lixo</h1>
+      <p>Use as setas do teclado para mover a lixeira e pegar o lixo.</p>
+      <nav class="menu">
+        <a href="index.html">Página inicial</a>
+        <a href="jogo.html">Joguinho</a>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="card game-card">
+        <div class="game-info">
+          <p><strong>Pontos:</strong> <span id="score">0</span></p>
+          <p><strong>Tempo:</strong> <span id="timer">30</span>s</p>
+        </div>
+
+        <div id="gameArea" class="game-area">
+          <div id="trash" class="trash">🗑️</div>
+        </div>
+
+        <p class="game-tip">
+          Desvie dos lixos que caem e encaixe a lixeira embaixo deles.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const gameArea = document.getElementById("gameArea");
+      const trash = document.getElementById("trash");
+      const scoreEl = document.getElementById("score");
+      const timerEl = document.getElementById("timer");
+
+      const lixoTipos = ["🍌", "🥤", "🧴", "📰", "🍎", "🥫", "📦", "🧃"];
+
+      let trashX = 160;
+      let score = 0;
+      let timeLeft = 30;
+      let gameOver = false;
+
+      const fallingItems = [];
+
+      function updateTrashPosition() {
+        trash.style.left = trashX + "px";
+      }
+
+      function endGame(message) {
+        gameOver = true;
+        alert(message);
+      }
+
+      function moveTrash(event) {
+        if (gameOver) return;
+        const step = 25;
+        const maxX = gameArea.clientWidth - trash.offsetWidth;
+
+        if (event.key === "ArrowLeft") {
+          trashX = Math.max(0, trashX - step);
+        } else if (event.key === "ArrowRight") {
+          trashX = Math.min(maxX, trashX + step);
+        }
+        updateTrashPosition();
+      }
+
+      function createFallingTrash() {
+        if (gameOver) return;
+
+        const item = document.createElement("div");
+        item.className = "falling-trash";
+        item.textContent = lixoTipos[Math.floor(Math.random() * lixoTipos.length)];
+        item.style.left = Math.random() * (gameArea.clientWidth - 30) + "px";
+        item.style.top = "0px";
+        gameArea.appendChild(item);
+
+        fallingItems.push({
+          element: item,
+          y: 0,
+          speed: 2 + Math.random() * 2
+        });
+      }
+
+      function gameLoop() {
+        if (!gameOver) {
+          const trashRect = trash.getBoundingClientRect();
+          const areaRect = gameArea.getBoundingClientRect();
+
+          for (let i = fallingItems.length - 1; i >= 0; i--) {
+            const item = fallingItems[i];
+            item.y += item.speed;
+            item.element.style.top = item.y + "px";
+
+            const itemRect = item.element.getBoundingClientRect();
+
+            if (
+              itemRect.bottom >= trashRect.top &&
+              itemRect.left < trashRect.right &&
+              itemRect.right > trashRect.left &&
+              itemRect.bottom <= areaRect.bottom
+            ) {
+              score++;
+              scoreEl.textContent = score;
+              gameArea.removeChild(item.element);
+              fallingItems.splice(i, 1);
+              continue;
+            }
+
+            if (item.y > gameArea.clientHeight) {
+              gameArea.removeChild(item.element);
+              fallingItems.splice(i, 1);
+            }
+          }
+        }
+
+        requestAnimationFrame(gameLoop);
+      }
+
+      function startTimer() {
+        const timerInterval = setInterval(() => {
+          if (gameOver) {
+            clearInterval(timerInterval);
+            return;
+          }
+
+          timeLeft--;
+          timerEl.textContent = timeLeft;
+
+          if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            endGame("Tempo acabou! Sua pontuação foi: " + score);
+          }
+        }, 1000);
+      }
+
+      updateTrashPosition();
+      document.addEventListener("keydown", moveTrash);
+      setInterval(createFallingTrash, 700);
+      gameLoop();
+      startTimer();
+    </script>
+  </body>
+</html>

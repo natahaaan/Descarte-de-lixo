@@ -1,0 +1,145 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f0f0f;
+  color: #e8f5e9;
+}
+
+.hero {
+  background: #12351a;
+  color: #e8f5e9;
+  text-align: center;
+  padding: 56px 20px 28px;
+  border-bottom: 1px solid #1f5e2a;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2.4rem;
+  color: #7dff9b;
+}
+
+.hero p {
+  margin-top: 10px;
+  font-size: 1.05rem;
+  color: #c8e6c9;
+}
+
+.menu {
+  margin-top: 18px;
+}
+
+.menu a {
+  color: #7dff9b;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: bold;
+}
+
+.container {
+  max-width: 1000px;
+  margin: -24px auto 40px;
+  padding: 0 20px;
+}
+
+.card {
+  background: #161616;
+  border: 1px solid #214d2b;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.card h2 {
+  color: #7dff9b;
+  margin-top: 0;
+}
+
+ul {
+  padding-left: 20px;
+  line-height: 1.8;
+}
+
+.highlight {
+  border-left: 4px solid #7dff9b;
+}
+
+.quote {
+  font-style: italic;
+  font-weight: bold;
+  color: #a5d6a7;
+  margin-top: 16px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.info-box {
+  background: #111;
+  border: 1px solid #214d2b;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.info-box h3 {
+  margin-top: 0;
+  color: #7dff9b;
+}
+
+.game-card {
+  text-align: center;
+}
+
+.game-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  color: #c8e6c9;
+}
+
+.game-area {
+  position: relative;
+  width: 100%;
+  max-width: 750px;
+  height: 420px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid #214d2b;
+  background:
+    linear-gradient(to top, rgba(18, 53, 26, 0.92) 0 70px, transparent 70px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(15, 15, 15, 0.92)),
+    url("https://images.unsplash.com/photo-1465447142348-e9952c393450?auto=format&fit=crop&w=1200&q=80");
+  background-size: cover;
+  background-position: center;
+}
+
+#trash {
+  position: absolute;
+  bottom: 10px;
+  left: 160px;
+  font-size: 48px;
+  user-select: none;
+}
+
+.falling-trash {
+  position: absolute;
+  font-size: 32px;
+  user-select: none;
+}
+
+.game-tip {
+  margin-top: 16px;
+  font-weight: bold;
+  color: #7dff9b;
+}
